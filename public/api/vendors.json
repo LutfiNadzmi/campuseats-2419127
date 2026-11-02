@@ -1,9 +1,9 @@
 [
   {
-    "id": "2419127-kafe-uthman",
-    "name": "Kafe Mahallah Uthman",
-    "location": "Mahallah Uthman, Block D",
-    "openHours": "7:00 am - 10:00 pm",
+    "id": "2419127-kafe-lutfi",
+    "name": "Lutfi's Personal Kafe",
+    "location": "Mahallah Uthman, Block D 2.7c",
+    "openHours": "8:30 am - 10:00 pm",
     "isOpen": true,
     "menu": [
       {
