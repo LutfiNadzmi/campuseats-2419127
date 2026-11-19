@@ -30,3 +30,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Step-by-step help with the Lab 4 sheet: custom hooks (useLocalStorage, useVendors, useCart), a cart context with a provider, and the pages, layout and routes with React Router. Also my digit-7 feature (save order notes and show them on the Orders page).
 - What I kept, changed or rejected, and why: I kept the structure from the lab sheet (hooks in src/hooks, context in src/context, pages in src/pages, Layout with Outlet). I kept derived values (count and total with reduce) instead of storing them. I moved the old CartPage out of components into pages and deleted the old file. Notes were already saved on each cart line, so placeOrder stores them in the order, and I only had to display them on OrdersPage.
 - One thing the AI got wrong and how I fixed it: I checked the AI code against the lab sheet and nothing needed fixing (I think so).
+
+## Week 5
+
+- Tool(s): Claude
+- What I asked for: help with Lab 5, starting from B5: my digit-7 feature (order notes need an account).
+- What I kept, changed or rejected, and why: I kept the structure from the lab sheet (AuthProvider, useAuth, ProtectedRoute). For the feature, I show the note textarea only when useAuth() has a user, and a "Log in to add notes" link otherwise. The cart and its notes are still saved in the browser, so signed-in users' notes stay with the cart line.
+- One thing the AI got wrong and how I fixed it: checked its code against the lab sheet and nothing needed fixing.
