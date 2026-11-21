@@ -456,3 +456,24 @@ a.card:hover {
   font: inherit;
   resize: vertical;
 }
+
+/* Order notes: guest message in the cart row (Week 5 feature) */
+.cart-note-login {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* Change/cancel buttons on each order */
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+.order-actions input {
+  width: auto;
+}
+.btn-small {
+  font-size: 0.85rem;
+}
