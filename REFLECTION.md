@@ -38,3 +38,30 @@ Answer in your own words (4–8 sentences each).
 # Bug this week
 
 The Cart page went white. The console said "errors is not defined" in CheckoutForm. When I changed the first lines to accept defaultName, I deleted the line with the errors state, but the JSX still used errors. I put back `const [errors, setErrors] = useState({})` and the page worked again.
+
+# Week 7 reflection
+
+1.  Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which condition stops everyone else.
+
+I chose the rule that lets a vendor change an order's status:
+
+allow update: if signedIn()
+&& resource.data.vendorOwnerUid == request.auth.uid
+&& request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+
+signedIn() stops guests, because request.auth is null for them. The second line compares the vendorOwnerUid stored on the order with the uid of the person making the request, so only the owner of that shop can update it. A different vendor or a student fails here. The third line compares the new document with the old one with diff(). affectedKeys() lists the fields that changed and hasOnly(['status']) means status is the only one, so even the shop owner cannot change the price, the items or the notes. All three lines must be true, otherwise the write is denied.
+
+2.  For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+- users/{uid}: read by the user themselves or an admin. A user can create only their own document and only with role student. Update by an admin, or by the user as long as role does not change. Delete by an admin.
+- vendors/{id}: read if approved is true, or by an admin, or by the owner. Create by an admin, or by a signed-in user for themselves with approved false. Update by an admin, or by the owner if approved and ownerUid stay the same. Delete by an admin.
+- vendors/{id}/menu/{item}: read by anyone. Write by an admin or the owner of that vendor.
+- orders/{id}: read by the student who placed it, the shop's owner or an admin. Create by a signed-in student for themselves, with status Received and the right vendorOwnerUid. Update by the shop's owner (status only) or by the student (pickupTime only, while Received). Delete by the student while Received. An admin can read orders but cannot change them.
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+   Hiding the vendor buttons only changes what my page shows. The code runs in the student's browser, so a student can open the console and call updateDoc on a menu item directly, without using my buttons at all. React cannot stop that. What stops it is firestore.rules, which Google checks on the server for every request. My menu rule is allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid). A student is not an admin and is not the owner of the shop, so the write is denied with permission-denied, which I showed in the Rules Playground.
+
+# Bug this week
+
+Student cant place order, missing value, it was cause by old cart in cache that got no ID, so after removing it and add new food it works.

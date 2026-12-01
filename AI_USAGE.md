@@ -44,3 +44,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Step-by-step help with Lab 6 and helping me to understand how Firestore connect, the services layer and seeding, live reads with onSnapshot, placing orders in a batch, change and cancel, and my digit-7 feature.
 - What I kept, changed or rejected, and why: I kept the services/hooks structure from the lab sheet. I added `note: note ?? ""` to the order items so Firestore does not get undefined.
 - One thing the AI got wrong and how I fixed it: Claude’s CheckoutForm snippet showed only the first two lines, so I deleted the errors state line and the page went white, and I restored it.
+
+# Week 7
+
+- Tool(s): Claude
+- What I asked for: Step-by-step help with Lab 7: user profiles and roles, RoleRoute, the vendor application and admin approval, the vendor dashboard, the security rules, and my digit-7 feature (vendors see order notes, students cannot edit them).
+- What I kept, changed or rejected, and why: I kept the structure from the lab sheet (users/{uid}, useSubscription, RoleRoute). I skipped the optional photo step. I added a comment above the student update rule to show that the notes feature is covered by hasOnly(['pickupTime']).
+- One thing the AI got wrong and how I fixed it: checked its code against the lab sheet and nothing needed fixing.
