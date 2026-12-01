@@ -24,9 +24,14 @@ function VendorOrders({ ownerUid }) {
               <p className="cart-name">
                 {order.studentName} · {order.pickupTime}
               </p>
-              <p className="muted">
-                {order.items.map((i) => `${i.qty}× ${i.name}`).join(", ")}
-              </p>
+              <ul className="muted" style={{ margin: 0, paddingLeft: "1rem" }}>
+                {order.items.map((i) => (
+                  <li key={i.itemId}>
+                    {i.qty}× {i.name}
+                    {i.note && <strong> · Note: {i.note}</strong>}
+                  </li>
+                ))}
+              </ul>
               <p className="tag">{order.status}</p>
               {next && (
                 <button

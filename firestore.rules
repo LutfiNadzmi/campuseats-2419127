@@ -48,6 +48,8 @@ service cloud.firestore {
                     && resource.data.vendorOwnerUid == request.auth.uid
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
 
+      // Digit 7: order notes live inside items. A student may change ONLY pickupTime,
+      // so notes cannot be edited after ordering.
       // TODO 6: the student may change ONLY the pickup time, while still Received
       allow update: if signedIn()
                     && resource.data.studentUid == request.auth.uid
