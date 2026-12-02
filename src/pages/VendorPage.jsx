@@ -2,10 +2,24 @@ import { Link, useParams } from "react-router";
 import { useVendor } from "../hooks/useVendor.js";
 import MenuList from "../components/MenuList.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
+import { useMemo } from "react";
 
 function VendorPage() {
   const { id } = useParams();
   const { vendor, menu, loading, error } = useVendor(id);
+
+  // Each cart line must know its vendor. useMemo keeps the item objects the same
+  // between renders, so memo(MenuItemCard) can skip unchanged cards.
+
+  const items = useMemo(
+    () =>
+      menu.map((item) => ({
+        ...item,
+        vendorName: vendor?.name,
+        vendorOwnerUid: vendor?.ownerUid ?? null,
+      })),
+    [menu, vendor],
+  );
 
   if (loading) return <Loading />;
   if (error)
@@ -21,13 +35,6 @@ function VendorPage() {
       </section>
     );
   }
-
-  // Each cart line must know its vendor, so orders can be split per vendor.
-  const items = menu.map((item) => ({
-    ...item,
-    vendorName: vendor.name,
-    vendorOwnerUid: vendor.ownerUid ?? null,
-  }));
 
   return (
     <section>
