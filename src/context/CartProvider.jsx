@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { CartContext } from "./cart-context.js";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
+import { setLineNote } from "../features.js";
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage("campuseats-cart", []);
@@ -36,11 +37,7 @@ export function CartProvider({ children }) {
 
   const changeNote = useCallback(
     (itemId, note) => {
-      setCart((prev) =>
-        prev.map((line) =>
-          line.item.id === itemId ? { ...line, note } : line,
-        ),
-      );
+      setCart((prev) => setLineNote(prev, itemId, note));
     },
     [setCart],
   );

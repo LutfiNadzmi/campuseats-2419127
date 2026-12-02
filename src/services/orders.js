@@ -10,6 +10,7 @@ import {
   deleteDoc,
 } from "firebase/firestore";
 import { db } from "../firebase.js";
+import { cleanNote } from "../features.js";
 
 // One order per vendor in the cart, all in a single batch.
 export async function placeOrders(user, cart, details) {
@@ -35,7 +36,7 @@ export async function placeOrders(user, cart, details) {
         name: item.name,
         price: item.price,
         qty,
-        note: note ?? "",
+        note: cleanNote(note),
       })),
       total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
       status: "Received",
