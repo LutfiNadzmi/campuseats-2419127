@@ -65,3 +65,21 @@ signedIn() stops guests, because request.auth is null for them. The second line 
 # Bug this week
 
 Student cant place order, missing value, it was cause by old cart in cache that got no ID, so after removing it and add new food it works.
+
+# Week 8 reflection
+
+1. List your tests (at least 3). For each: what it checks, and what bug it would catch.
+
+   I have 15 tests that run with `npm run test:run`.
+   - validation.test.js (4 tests) checks validateCheckout: a valid order gives no errors, empty fields give three errors, and times after 22:00 and before 07:00 are rejected. It would catch a wrong comparison such as > changed to >=, or a closing time typed wrongly.
+   - MenuItemCard.test.jsx (3 tests) renders the card and checks the name and the price with two decimals, that clicking Add to cart calls onAdd with the item, and that a sold-out item has a disabled button. It would catch a card that adds the wrong item or lets a student order something sold out.
+   - ProtectedRoute.test.jsx (2 tests) mocks useAuth and checks that a guest is sent to /login and a signed-in user sees the page. It would catch a bug that lets guests into /orders.
+   - features.test.js (6 tests) checks my order notes: a note is saved on the right cart line only, the original cart is not changed, spaces are trimmed, a spaces-only note becomes empty, a missing note is treated as empty, and a long note is cut to 200 characters. It would catch notes landing on the wrong item, or empty or oversized notes being saved to Firestore.
+
+2. Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix.
+
+   My live URL is https://campuseats-2419127.web.app. I ran firebase login, then firebase init hosting with the public directory set to dist and single-page app set to Yes. Then I ran npm run build and firebase deploy (later I used the deploy script, which runs both). The rewrite in firebase.json sends every path to index.html, so opening /orders in a new tab works. Deploy works first time and authentication all works.
+
+3. One decision from Weeks 5–8 you would make differently now, and why.
+
+My cart is saved in localStorage under one key, campuseats-cart, so two people who log in on the same browser share one cart, including the order notes. I did this in Week 4 because the cart was only a browser feature, and I kept it when I added accounts in Week 5. Now that orders are in Firestore, I would save the cart under a key that includes the user's uid, or in a carts/uid document, so each account has its own cart.

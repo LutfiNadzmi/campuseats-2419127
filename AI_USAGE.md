@@ -51,3 +51,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Step-by-step help with Lab 7: user profiles and roles, RoleRoute, the vendor application and admin approval, the vendor dashboard, the security rules, and my digit-7 feature (vendors see order notes, students cannot edit them).
 - What I kept, changed or rejected, and why: I kept the structure from the lab sheet (users/{uid}, useSubscription, RoleRoute). I skipped the optional photo step. I added a comment above the student update rule to show that the notes feature is covered by hasOnly(['pickupTime']).
 - One thing the AI got wrong and how I fixed it: checked its code against the lab sheet and nothing needed fixing.
+
+# Week 8
+
+- Tool(s): Claude
+- What I asked for: Step-by-step help with Lab 8: performance (memo, useCallback, useMemo, lazy loading), tests with Vitest and Testing Library, deploying to Firebase Hosting, and my digit-7 feature (tested note helpers in src/features.js).
+- What I kept, changed or rejected, and why: I kept the structure from the lab sheet. I kept my note and changeNote in CartProvider, because the sheet's starter left them out. I wrapped the item objects in VendorPage in useMemo so memo(MenuItemCard) can actually skip renders. I added two extra validation tests (an early pickup time) and a few extra feature tests for edge cases. I trim notes when the order is placed and only cap the length while typing, so spaces between words still work.
+- One thing the AI got wrong and how I fixed it: Claude just do npm run deploy when i have not put deploy script in package.json, so instead of npm run deploy, i just did manually both npm run build and firebase deploy --only hosting.
